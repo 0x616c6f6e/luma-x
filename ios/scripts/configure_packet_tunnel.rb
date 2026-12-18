@@ -14,7 +14,7 @@
 require 'xcodeproj'
 
 PROJECT_PATH = File.expand_path('../Runner.xcodeproj', __dir__)
-BUNDLE_ID = ENV.fetch('LUMAX_BUNDLE_ID', 'com.lumax.app')
+BUNDLE_ID = ENV.fetch('LUMAX_BUNDLE_ID', 'com.xz6.8cT9Q')
 TUNNEL_BUNDLE_ID = "#{BUNDLE_ID}.PacketTunnel"
 DEPLOYMENT_TARGET = '15.0'
 

@@ -8,8 +8,8 @@ final class VPNManager {
     static let shared = VPNManager()
 
     static let methodChannelName = "com.lumax.app/vpn"
-    static let tunnelBundleIdentifier = "com.lumax.app.PacketTunnel"
-    static let appGroupIdentifier = "group.com.lumax.app"
+    static let tunnelBundleIdentifier = "com.xz6.8cT9Q.PacketTunnel"
+    static let appGroupIdentifier = "group.a0e6205eb7e27324.1"
     static let runtimeConfigFileName = "runtime.yaml"
 
     private var manager: NETunnelProviderManager?

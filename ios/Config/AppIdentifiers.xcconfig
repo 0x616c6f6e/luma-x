@@ -1,6 +1,5 @@
-// Centralized iOS identifier placeholders for Luma-X.
-// Replace these with your own Apple Developer identifiers before signing.
+// Centralized iOS identifiers matched to the signing certificate.
 
-PRODUCT_BUNDLE_IDENTIFIER = com.lumax.app
-TUNNEL_BUNDLE_IDENTIFIER = com.lumax.app.PacketTunnel
-APP_GROUP_IDENTIFIER = group.com.lumax.app
+PRODUCT_BUNDLE_IDENTIFIER = com.xz6.8cT9Q
+TUNNEL_BUNDLE_IDENTIFIER = com.xz6.8cT9Q.PacketTunnel
+APP_GROUP_IDENTIFIER = group.a0e6205eb7e27324.1

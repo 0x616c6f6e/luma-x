@@ -6,7 +6,7 @@ import MihomoCore
 
 /// NEPacketTunnelProvider hosting mihomo inside iOS's 50 MiB extension sandbox.
 final class PacketTunnelProvider: NEPacketTunnelProvider {
-    private static let appGroupIdentifier = "group.com.lumax.app"
+    private static let appGroupIdentifier = "group.a0e6205eb7e27324.1"
     private static let runtimeConfigFileName = "runtime.yaml"
 
     private var containerURL: URL?

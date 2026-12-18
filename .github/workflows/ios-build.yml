@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       bundle_id:
-        description: "iOS Bundle Identifier (default: com.lumax.app)"
+        description: "iOS Bundle Identifier (default: com.xz6.8cT9Q)"
         required: false
-        default: "com.lumax.app"
+        default: "com.xz6.8cT9Q"
       build_mode:
         description: "full = 含 PacketTunnel VPN 扩展（需付费/定制证书）；free_preview = 免费 Apple ID 预览版（去 VPN 权限）"
         type: choice
@@ -56,7 +56,7 @@ jobs:
       - name: Configure PacketTunnel extension target in Runner.xcodeproj
         if: ${{ inputs.build_mode != 'free_preview' }}
         env:
-          LUMAX_BUNDLE_ID: ${{ github.event.inputs.bundle_id || 'com.lumax.app' }}
+          LUMAX_BUNDLE_ID: ${{ github.event.inputs.bundle_id || 'com.xz6.8cT9Q' }}
         run: |
           gem install xcodeproj --no-document
           ruby ios/scripts/configure_packet_tunnel.rb
