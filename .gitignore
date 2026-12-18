@@ -21,8 +21,8 @@ windows/flutter/ephemeral/
 
 # Go Core
 core/build/
-*.a
-*.h
+core/*.a
+core/*.h
 
 # IDE / OS
 .idea/
