@@ -1,19 +1,25 @@
 services:
-  # 1. 运行 Flutter 静态分析与 Loon 插件引擎单元测试
+  # 1. 运行 Flutter 静态分析与单元测试（已升级至 Flutter 3.47+ 适配 material_ui）
   #    docker compose run --rm flutter-test
   flutter-test:
-    image: ghcr.io/cirruslabs/flutter:stable
+    build:
+      context: .
+      dockerfile: Dockerfile.flutter
+    image: lumax-flutter:stable
     working_dir: /app
     volumes:
       - .:/app
       - pub-cache:/root/.pub-cache
     command: >
-      bash -c "flutter pub get && flutter analyze --no-fatal-infos && flutter test"
+      bash -c "flutter pub get && flutter analyze && flutter test"
 
   # 2. 启动 Web 预览服务（在 Windows 浏览器打开 http://localhost:8080 即可体验完整 UI）
   #    docker compose up flutter-web
   flutter-web:
-    image: ghcr.io/cirruslabs/flutter:stable
+    build:
+      context: .
+      dockerfile: Dockerfile.flutter
+    image: lumax-flutter:stable
     working_dir: /app
     ports:
       - "8080:8080"

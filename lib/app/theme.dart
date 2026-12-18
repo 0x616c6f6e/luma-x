@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Clash Mi-inspired clean, card-based Material 3 theme.
 abstract final class LumaTheme {
