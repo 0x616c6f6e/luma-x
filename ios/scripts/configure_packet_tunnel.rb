@@ -76,6 +76,7 @@ tunnel_target.build_configurations.each do |config|
   config.build_settings['SKIP_INSTALL'] = 'YES'
   config.build_settings['APPLICATION_EXTENSION_API_ONLY'] = 'YES'
   config.build_settings['FRAMEWORK_SEARCH_PATHS'] = ['$(inherited)', '$(PROJECT_DIR)/Frameworks']
+  config.build_settings['OTHER_LDFLAGS'] = ['$(inherited)', '-lresolv']
 end
 
 # 3. Link NetworkExtension.framework & MihomoCore.xcframework
