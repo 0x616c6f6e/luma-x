@@ -117,5 +117,13 @@ unless embed_phase.files_references.include?(tunnel_target.product_reference)
   build_file.settings = { 'ATTRIBUTES' => ['RemoveHeadersOnCopy'] }
 end
 
+# Xcode 15+ requires "Embed App Extensions" to run BEFORE Flutter's "Thin Binary"
+# script phase, otherwise Xcode reports: "Cycle inside Runner".
+thin_binary_index = runner_target.build_phases.index { |p| p.respond_to?(:name) && p.name == 'Thin Binary' }
+if thin_binary_index
+  runner_target.build_phases.delete(embed_phase)
+  runner_target.build_phases.insert(thin_binary_index, embed_phase)
+end
+
 project.save
 puts "Successfully configured PacketTunnel (#{TUNNEL_BUNDLE_ID}) in #{PROJECT_PATH}."
