@@ -1,0 +1,38 @@
+services:
+  # 1. 运行 Flutter 静态分析与 Loon 插件引擎单元测试
+  #    docker compose run --rm flutter-test
+  flutter-test:
+    image: ghcr.io/cirruslabs/flutter:stable
+    working_dir: /app
+    volumes:
+      - .:/app
+      - pub-cache:/root/.pub-cache
+    command: >
+      bash -c "flutter pub get && flutter analyze && flutter test"
+
+  # 2. 启动 Web 预览服务（在 Windows 浏览器打开 http://localhost:8080 即可体验完整 UI）
+  #    docker compose up flutter-web
+  flutter-web:
+    image: ghcr.io/cirruslabs/flutter:stable
+    working_dir: /app
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - pub-cache:/root/.pub-cache
+    command: >
+      bash -c "if [ ! -f web/index.html ]; then flutter create --platforms=web --project-name luma_x .; fi && flutter pub get && flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080"
+
+  # 3. 运行 Go 内核封装单元测试
+  #    docker compose run --rm go-test
+  go-test:
+    image: golang:1.23-alpine
+    working_dir: /app/core
+    volumes:
+      - .:/app
+      - go-mod-cache:/go/pkg/mod
+    command: go test -v ./...
+
+volumes:
+  pub-cache:
+  go-mod-cache:

@@ -1,0 +1,30 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+
+# iOS / Xcode
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/ephemeral/
+ios/Frameworks/*.xcframework
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+
+# Windows
+windows/flutter/ephemeral/
+
+# Go Core
+core/build/
+*.a
+*.h
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

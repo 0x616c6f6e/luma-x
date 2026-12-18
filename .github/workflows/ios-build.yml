@@ -1,0 +1,67 @@
+name: Build iOS Unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: "iOS Bundle Identifier (default: com.lumax.app)"
+        required: false
+        default: "com.lumax.app"
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go 1.23
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Install gomobile and build MihomoCore.xcframework
+        working-directory: core
+        run: |
+          go install golang.org/x/mobile/cmd/gomobile@latest
+          go install golang.org/x/mobile/cmd/gobind@latest
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          gomobile init
+          mkdir -p ../ios/Frameworks
+          gomobile bind -v -target=ios -o ../ios/Frameworks/MihomoCore.xcframework -ldflags="-s -w" .
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Flutter pub get & test
+        run: |
+          flutter pub get
+          flutter test
+
+      - name: Configure PacketTunnel extension target in Runner.xcodeproj
+        env:
+          LUMAX_BUNDLE_ID: ${{ github.event.inputs.bundle_id || 'com.lumax.app' }}
+        run: |
+          gem install xcodeproj --no-document
+          ruby ios/scripts/configure_packet_tunnel.rb
+
+      - name: Build unsigned iOS app (with embedded PacketTunnel.appex)
+        run: flutter build ios --release --no-codesign
+
+      - name: Package unsigned IPA (for AltStore / SideStore / TrollStore)
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -r build/ios/iphoneos/Runner.app build/ipa/Payload/Runner.app
+          cd build/ipa
+          zip -r -9 ../Luma-X-unsigned.ipa Payload
+
+      - name: Upload Luma-X-unsigned.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Luma-X-unsigned-ipa
+          path: build/Luma-X-unsigned.ipa
