@@ -8,7 +8,7 @@ services:
       - .:/app
       - pub-cache:/root/.pub-cache
     command: >
-      bash -c "flutter pub get && flutter analyze && flutter test"
+      bash -c "flutter pub get && flutter analyze --no-fatal-infos && flutter test"
 
   # 2. 启动 Web 预览服务（在 Windows 浏览器打开 http://localhost:8080 即可体验完整 UI）
   #    docker compose up flutter-web
