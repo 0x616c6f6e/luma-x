@@ -104,22 +104,16 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         if let fd = packetFlow.value(forKeyPath: "socket.fileDescriptor") as? Int32, fd > 0 {
             return fd
         }
-        var ctlInfo = ctl_info()
-        withUnsafeMutablePointer(to: &ctlInfo.ctl_name) { ptr in
-            ptr.withMemoryRebound(to: CChar.self, capacity: 96) { cstr in
-                _ = strcpy(cstr, "com.apple.net.utun_control")
-            }
-        }
+        // Fallback: probe open descriptors via getsockopt(SYSPROTO_CONTROL=2, UTUN_OPT_IFNAME=2)
+        // which works on iOS without requiring macOS-only <sys/kern_control.h> structs.
+        var buf = [CChar](repeating: 0, count: Int(IFNAMSIZ))
         for fd: Int32 in 0...1024 {
-            var addr = sockaddr_ctl()
-            var len = socklen_t(MemoryLayout<sockaddr_ctl>.size)
-            let ret = withUnsafeMutablePointer(to: &addr) {
-                $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                    getpeername(fd, $0, &len)
+            var len = socklen_t(buf.count)
+            if getsockopt(fd, 2, 2, &buf, &len) == 0 {
+                let ifName = String(cString: buf)
+                if ifName.hasPrefix("utun") {
+                    return fd
                 }
-            }
-            if ret == 0 && addr.sc_family == AF_SYSTEM {
-                return fd
             }
         }
         return -1
