@@ -24,6 +24,13 @@ core/build/
 core/*.a
 core/*.h
 
+# Certificates & secrets (never commit!)
+*.p12
+*.mobileprovision
+*.b64
+*.cer
+*.csr
+
 # IDE / OS
 .idea/
 .vscode/
